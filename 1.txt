@@ -1,0 +1,55 @@
+| Field | Value
+|-----|-----
+| Email | `himanshu@schoolerp.com`
+| Password | `123456`
+| Username | `himanshu`
+
+
+
+
+
+
+
+//admins
+
+  "user_type": "admin",
+  "username": "admin_user",
+  "email": "admin@school.com",
+  "password": "admin123",
+  "full_name": "Rahul Sharma"
+
+
+    "user_type": "teacher",
+  "username": "math_teacher",
+  "email": "teacher@school.com",
+  "password": "teacher123",
+  "full_name": "Priya Verma"
+
+
+    "user_type": "student",
+  "username": "student_01",
+  "email": "student01@school.com",
+  "password": "student123",
+  "full_name": "Aman Patel"
+
+
+
+    "user_type": "librarian",
+  "username": "library_manager",
+  "email": "library@school.com",
+  "password": "library123",
+  "full_name": "Neha Joshi"
+
+    "user_type": "parent",
+  "username": "parent_user",
+  "email": "parent@school.com",
+  "password": "parent123",
+  "full_name": "Sanjay Gupta"
+
+
+
+   "user_type": "student",
+  "username": "student_aditya",
+  "email": "aditya.student@school.com",
+  "password": "password123",
+  "full_name": "Aditya Sharma",
