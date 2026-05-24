@@ -10,3 +10,12 @@ export { default as Exams } from './Exams';
 export { default as Library } from './Library';
 export { default as Homework } from './Homework';
 export { default as Salary } from './Salary';
+
+// Super Admin Pages
+export {
+  SuperAdminStudents,
+  SuperAdminTeachers,
+  SuperAdminStaff,
+  SuperAdminAdmins,
+  SuperAdminClasses,
+} from './SuperAdmin';

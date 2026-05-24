@@ -13,25 +13,38 @@ import {
   Building2,
   Settings,
   X,
+  Shield,
+  UserCog,
+  Layers,
 } from 'lucide-react';
 
 const menuItems = {
   super_admin: [
     { path: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
     { path: '/schools', icon: Building2, label: 'Schools' },
+    { type: 'divider', label: 'All Schools Data' },
+    { path: '/super-admin/students', icon: Users, label: 'All Students' },
+    { path: '/super-admin/teachers', icon: GraduationCap, label: 'All Teachers' },
+    { path: '/super-admin/staff', icon: UserCog, label: 'All Staff' },
+    { path: '/super-admin/admins', icon: Shield, label: 'All Admins' },
+    { path: '/super-admin/classes', icon: Layers, label: 'All Classes' },
+    { type: 'divider', label: 'Settings' },
     { path: '/settings', icon: Settings, label: 'Settings' },
   ],
   admin: [
     { path: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+    { type: 'divider', label: 'People' },
     { path: '/students', icon: Users, label: 'Students' },
     { path: '/teachers', icon: GraduationCap, label: 'Teachers' },
     { path: '/classes', icon: BookOpen, label: 'Classes' },
+    { type: 'divider', label: 'Academics' },
     { path: '/attendance', icon: Calendar, label: 'Attendance' },
-    { path: '/fees', icon: DollarSign, label: 'Fees' },
-    { path: '/salary', icon: DollarSign, label: 'Salary' },
+    { path: '/homework', icon: ClipboardList, label: 'Homework' },
     { path: '/exams', icon: FileText, label: 'Exams' },
     { path: '/library', icon: Library, label: 'Library' },
-    { path: '/homework', icon: ClipboardList, label: 'Homework' },
+    { type: 'divider', label: 'Finance' },
+    { path: '/fees', icon: DollarSign, label: 'Fees' },
+    { path: '/salary', icon: DollarSign, label: 'Salary' },
   ],
   teacher: [
     { path: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -39,13 +52,15 @@ const menuItems = {
     { path: '/attendance', icon: Calendar, label: 'Attendance' },
     { path: '/homework', icon: ClipboardList, label: 'Homework' },
     { path: '/exams', icon: FileText, label: 'Exams' },
+    { path: '/library', icon: Library, label: 'Library' },
   ],
   student: [
     { path: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
     { path: '/attendance', icon: Calendar, label: 'My Attendance' },
     { path: '/homework', icon: ClipboardList, label: 'Homework' },
-    // { path: '/exams', icon: FileText, label: 'Results' },
-    // { path: '/library', icon: Library, label: 'Library' },
+    { path: '/exams', icon: FileText, label: 'Results' },
+    { path: '/library', icon: Library, label: 'Library' },
+    { path: '/fees', icon: DollarSign, label: 'My Fees' },
   ],
   accountant_fee: [
     { path: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -60,6 +75,7 @@ const menuItems = {
   librarian: [
     { path: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
     { path: '/library', icon: Library, label: 'Library' },
+    { path: '/students', icon: Users, label: 'Students' },
   ],
 };
 
@@ -91,6 +107,9 @@ export default function Sidebar({ isOpen, onClose }) {
             {school && (
               <p className="text-xs text-slate-500 truncate">{school.school_name}</p>
             )}
+            {isSuperAdmin && (
+              <p className="text-xs text-blue-600 font-medium">Super Admin</p>
+            )}
           </div>
           <button
             onClick={onClose}
@@ -100,27 +119,38 @@ export default function Sidebar({ isOpen, onClose }) {
           </button>
         </div>
 
-        <nav className="p-4 space-y-1">
-          {items.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              onClick={onClose}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'bg-blue-50 text-blue-700'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                }`
-              }
-            >
-              <item.icon className="w-5 h-5" />
-              {item.label}
-            </NavLink>
-          ))}
+        <nav className="p-4 space-y-1 overflow-y-auto max-h-[calc(100vh-8rem)]">
+          {items.map((item, index) => {
+            if (item.type === 'divider') {
+              return (
+                <div key={index} className="pt-4 pb-2">
+                  <p className="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                    {item.label}
+                  </p>
+                </div>
+              );
+            }
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={onClose}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-blue-50 text-blue-700'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  }`
+                }
+              >
+                <item.icon className="w-5 h-5" />
+                {item.label}
+              </NavLink>
+            );
+          })}
         </nav>
 
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-slate-200">
+        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-slate-200 bg-white">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center">
               <span className="text-sm font-medium text-slate-600">

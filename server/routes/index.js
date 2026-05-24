@@ -18,6 +18,8 @@ const homeworkRoutes = require("../routes/homeworkRoutes.js");
 const homeworkSubmissionRoutes = require("../routes/homeworksubmission.js");
 const dashboardRoutes = require("./dashboard");
 const staffRoutes = require("./staff");
+const notificationRoutes = require("./notifications");
+const timetableRoutes = require("./timetable");
 
 // Mount routes
 router.use("/attendance", attendanceRoutes);
@@ -39,6 +41,8 @@ router.use("/accountant", accountantRoutes);
 router.use("/homework-assignment", homeworkRoutes);
 router.use("/homework-submission", homeworkSubmissionRoutes);
 router.use("/schools/:schoolId/staff", staffRoutes);
+router.use("/notifications", notificationRoutes);
+router.use("/timetable", timetableRoutes);
 
 // Health check endpoint
 router.get("/health", (req, res) => {

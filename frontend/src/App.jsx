@@ -14,6 +14,11 @@ import {
   Library,
   Homework,
   Salary,
+  SuperAdminStudents,
+  SuperAdminTeachers,
+  SuperAdminStaff,
+  SuperAdminAdmins,
+  SuperAdminClasses,
 } from './pages';
 
 function App() {
@@ -36,6 +41,12 @@ function App() {
               <Route path="library" element={<Library />} />
               <Route path="homework" element={<Homework />} />
               <Route path="salary" element={<Salary />} />
+              {/* Super Admin Routes */}
+              <Route path="super-admin/students" element={<SuperAdminStudents />} />
+              <Route path="super-admin/teachers" element={<SuperAdminTeachers />} />
+              <Route path="super-admin/staff" element={<SuperAdminStaff />} />
+              <Route path="super-admin/admins" element={<SuperAdminAdmins />} />
+              <Route path="super-admin/classes" element={<SuperAdminClasses />} />
             </Route>
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>

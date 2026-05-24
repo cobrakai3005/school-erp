@@ -12,3 +12,6 @@ export { salaryApi } from './salary';
 export { usersApi } from './users';
 export { staffApi } from './staff';
 export { dashboardApi } from './dashboard';
+export { superAdminApi } from './superAdmin';
+export { notificationsApi } from './notifications';
+export { timetableApi } from './timetable';
